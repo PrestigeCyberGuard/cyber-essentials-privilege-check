@@ -1,0 +1,8 @@
+$identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+$principal = [Security.Principal.WindowsPrincipal]$identity
+
+if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Host "Running as Administrator (elevated)" -ForegroundColor Green
+} else {
+    Write-Host "NOT running as Administrator" -ForegroundColor Yellow
+}
